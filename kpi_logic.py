@@ -65,16 +65,56 @@ def compute_kpis(leads_df: pd.DataFrame,
 
 
 def compute_funnel_data(leads_df: pd.DataFrame) -> pd.DataFrame:
-    """Return stage counts for funnel chart."""
-    order = ["New Lead", "Contacted", "Visit Scheduled",
-             "Negotiation", "Booked", "Moved In"]
-    counts = leads_df["status"].value_counts().reindex(order, fill_value=0)
-    df = counts.reset_index()
-    df.columns = ["stage", "count"]
-    df["drop_off"] = df["count"].shift(1, fill_value=df["count"].iloc[0]) - df["count"]
+    """Return properly ordered cumulative funnel data."""
+
+    order = [
+        "New Lead",
+        "Contacted",
+        "Visit Scheduled",
+        "Negotiation",
+        "Booked",
+        "Moved In"
+    ]
+
+    # Stage hierarchy
+    stage_rank = {
+        "New Lead": 0,
+        "Contacted": 1,
+        "Visit Scheduled": 2,
+        "Negotiation": 3,
+        "Booked": 4,
+        "Moved In": 5,
+        "Cancelled": -1
+    }
+
+    # Map status ranks
+    leads_df = leads_df.copy()
+    leads_df["stage_rank"] = leads_df["status"].map(stage_rank)
+
+    funnel_counts = []
+
+    # cumulative funnel logic
+    for i, stage in enumerate(order):
+        count = (leads_df["stage_rank"] >= i).sum()
+        funnel_counts.append(count)
+
+    df = pd.DataFrame({
+        "stage": order,
+        "count": funnel_counts
+    })
+
+    # Proper drop-off
+    df["drop_off"] = (
+        df["count"] - df["count"].shift(-1)
+    ).fillna(0).astype(int)
+
+    # Proper conversion %
+    top = df["count"].iloc[0]
+
     df["conversion_pct"] = (
-        df["count"] / df["count"].iloc[0] * 100
+        df["count"] / top * 100
     ).round(1)
+
     return df
 
 
