@@ -8,6 +8,7 @@ import streamlit as st
 import pandas as pd
 import time
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 # ── Module imports ────────────────────────────────────────────────────────
 from data_generator   import generate_leads, generate_properties, generate_transactions
@@ -146,7 +147,7 @@ def _init_state():
             st.session_state.leads, st.session_state.properties
         )
         st.session_state.events        = []
-        st.session_state.last_refresh  = datetime.now()
+        st.session_state.last_refresh  = datetime.now(ZoneInfo("Asia/Kolkata"))
         st.session_state.auto_refresh  = True
         st.session_state.refresh_count = 0
 
@@ -175,7 +176,7 @@ with st.sidebar:
         st.session_state.events = generate_activity_events(
             st.session_state.leads, st.session_state.events
         )
-        st.session_state.last_refresh  = datetime.now()
+        st.session_state.last_refresh  = datetime.now(ZoneInfo("Asia/Kolkata"))
         st.session_state.refresh_count += 1
         st.rerun()
 
@@ -742,7 +743,7 @@ project/
 # Auto-refresh logic
 # ══════════════════════════════════════════════════════════════════════════
 if st.session_state.auto_refresh:
-    elapsed = (datetime.now() - st.session_state.last_refresh).total_seconds()
+    elapsed = (datetime.now(ZoneInfo("Asia/Kolkata")) - st.session_state.last_refresh).total_seconds()
     remaining = max(0, 60 - int(elapsed))
 
     with st.sidebar:
@@ -764,7 +765,7 @@ if st.session_state.auto_refresh:
         st.session_state.events = generate_activity_events(
             st.session_state.leads, st.session_state.events
         )
-        st.session_state.last_refresh  = datetime.now()
+        st.session_state.last_refresh  = datetime.now(ZoneInfo("Asia/Kolkata"))
         st.session_state.refresh_count += 1
         st.rerun()
 

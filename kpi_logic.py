@@ -6,13 +6,14 @@ Computes all KPIs from the current in-memory datasets.
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 
 def compute_kpis(leads_df: pd.DataFrame,
                   properties_df: pd.DataFrame,
                   transactions_df: pd.DataFrame) -> dict:
     """Return a dictionary of all dashboard KPIs."""
-    now = datetime.now()
+    now = datetime.now(ZoneInfo("Asia/Kolkata"))
     today = now.date()
 
     total_leads     = len(leads_df)
