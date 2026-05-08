@@ -13,7 +13,7 @@ def compute_kpis(leads_df: pd.DataFrame,
                   properties_df: pd.DataFrame,
                   transactions_df: pd.DataFrame) -> dict:
     """Return a dictionary of all dashboard KPIs."""
-    now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    now = datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
     today = now.date()
 
     total_leads     = len(leads_df)

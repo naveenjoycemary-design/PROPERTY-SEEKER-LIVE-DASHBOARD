@@ -765,7 +765,7 @@ if st.session_state.auto_refresh:
         st.session_state.events = generate_activity_events(
             st.session_state.leads, st.session_state.events
         )
-        st.session_state.last_refresh  = datetime.now(ZoneInfo("Asia/Kolkata"))
+        st.session_state.last_refresh  = datetime.now(ZoneInfo("Asia/Kolkata").replace(tzinfo=None))
         st.session_state.refresh_count += 1
         st.rerun()
 

@@ -41,7 +41,7 @@ def advance_leads(leads_df: pd.DataFrame) -> pd.DataFrame:
     - A few new leads are injected
     """
     df = leads_df.copy()
-    now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    now = datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
 
     # Advance probabilities by stage
     advance_prob = {
@@ -128,7 +128,7 @@ def update_properties(properties_df: pd.DataFrame,
 def generate_activity_events(leads_df: pd.DataFrame,
                                existing_events: list) -> list:
     """Generate new live activity events based on recent lead changes."""
-    now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    now = datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
     events = existing_events[-50:] if len(existing_events) > 50 else existing_events
 
     recent = leads_df[
