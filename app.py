@@ -157,7 +157,7 @@ _init_state()
 # Sidebar
 # ══════════════════════════════════════════════════════════════════════════
 with st.sidebar:
-    st.markdown("## 🏢 RE Analytics")
+    st.markdown("## Property Seekers ")
     st.markdown("---")
 
     # Auto-refresh toggle
@@ -735,28 +735,7 @@ project/
     </div>
     """, unsafe_allow_html=True)
 
-    # ── Section 10: Quick Start ──────────────────────────────────────────
-    st.markdown('<div class="section-title">🚀 Quick Start</div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="walk-card">
-      <h4>Run locally in 3 steps</h4>
-      <pre style="background:#0B0F1A;padding:12px;border-radius:8px;
-           font-size:13px;color:#B0B8C8;border:1px solid #1A2030;">
-# 1. Install dependencies
-pip install -r requirements.txt
-
-# 2. Run the dashboard
-streamlit run app.py
-
-# 3. Open in browser
-# Streamlit will automatically open http://localhost:8501
-      </pre>
-      <p style="margin-top:12px;">
-        <strong>Tip:</strong> Use the <span class="badge badge-teal">Refresh Now</span> button
-        in the sidebar to immediately simulate a new data cycle without waiting 60 seconds.
-      </p>
-    </div>
-    """, unsafe_allow_html=True)
+    
 
 
 # ══════════════════════════════════════════════════════════════════════════
